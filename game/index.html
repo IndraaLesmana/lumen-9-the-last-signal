@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMEN-9: The Last Signal</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="game-shell">
+    <header class="hud-bar">
+      <div class="brand">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="title">LUMEN-9</span>
+        <span class="subtitle">THE LAST SIGNAL</span>
+      </div>
+      <div class="hud-actions">
+        <span id="objective-pill" class="objective-pill">Objective: Restore the Emergency Signal</span>
+        <button id="audio-toggle" class="hud-btn" type="button" title="Toggle Audio (M)">Audio: ON</button>
+        <button id="reset-btn" class="hud-btn" type="button" title="Restart Game (R)">Restart</button>
+      </div>
+    </header>
+
+    <main id="stage-frame" class="stage-frame" aria-label="Observatory Scene">
+      <div id="scene-root" class="scene-root"></div>
+      <div id="cursor-tag" class="cursor-tag" aria-hidden="true"></div>
+
+      <section id="dialogue-panel" class="dialogue-panel" aria-live="polite">
+        <div class="portrait-box" id="speaker-portrait" aria-hidden="true"></div>
+        <div class="dialogue-body">
+          <div class="dialogue-meta">
+            <span id="speaker-name" class="speaker-name">LUMI</span>
+            <span id="speaker-mood" class="speaker-mood">Observatory Deck</span>
+          </div>
+          <p id="dialogue-text" class="dialogue-text"></p>
+        </div>
+        <button id="dialogue-next" class="dialogue-next" type="button" title="Continue (Space)">Continue</button>
+      </section>
+
+      <div id="puzzle-modal" class="puzzle-modal hidden" role="dialog" aria-modal="true" aria-labelledby="puzzle-title">
+        <div class="puzzle-card">
+          <div class="puzzle-header">
+            <h2 id="puzzle-title">BEACON HARMONIC TUNER</h2>
+            <button id="puzzle-close" class="hud-btn" type="button">Close</button>
+          </div>
+          <p class="puzzle-hint">Match the three harmonic rings to the observatory star frequency discovered through the brass telescope: <strong>7 - 4 - 2</strong>.</p>
+          <div class="tuner-grid">
+            <div class="tuner-col">
+              <span class="tuner-label">ALPHA</span>
+              <button class="tuner-step" data-dial="0" data-delta="1" type="button">+</button>
+              <span id="dial-0" class="tuner-val">0</span>
+              <button class="tuner-step" data-dial="0" data-delta="-1" type="button">-</button>
+            </div>
+            <div class="tuner-col">
+              <span class="tuner-label">BETA</span>
+              <button class="tuner-step" data-dial="1" data-delta="1" type="button">+</button>
+              <span id="dial-1" class="tuner-val">0</span>
+              <button class="tuner-step" data-dial="1" data-delta="-1" type="button">-</button>
+            </div>
+            <div class="tuner-col">
+              <span class="tuner-label">GAMMA</span>
+              <button class="tuner-step" data-dial="2" data-delta="1" type="button">+</button>
+              <span id="dial-2" class="tuner-val">0</span>
+              <button class="tuner-step" data-dial="2" data-delta="-1" type="button">-</button>
+            </div>
+          </div>
+          <div class="puzzle-footer">
+            <span id="puzzle-status" class="puzzle-status">Signal Drift: Unaligned</span>
+            <button id="puzzle-transmit" class="transmit-btn" type="button">TRANSMIT SIGNAL</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="ending-overlay" class="ending-overlay hidden" role="dialog" aria-modal="true">
+        <div class="ending-card">
+          <div class="ending-badge">SIGNAL TRANSMITTED // SECTOR LYRA-742</div>
+          <h1>THE LAST SIGNAL ANSWERED</h1>
+          <p>Lumi's golden-cyan distress beam pierces the nebula. Across the void, a rescue cruiser locks onto Observatory Lumen-9's beacon. ORION-7 dims its holographic core in quiet relief—you are no longer alone.</p>
+          <div class="ending-stats" id="ending-stats"></div>
+          <button id="ending-replay" class="transmit-btn" type="button">PLAY AGAIN</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="inventory-bar" aria-label="Inventory Strip">
+      <div class="inventory-label">INVENTORY</div>
+      <div id="inventory-slots" class="inventory-slots"></div>
+      <div id="selected-hint" class="selected-hint">Click a hotspot to inspect, or select an item to use it.</div>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
